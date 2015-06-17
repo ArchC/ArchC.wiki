@@ -1,6 +1,6 @@
 * Using "mips" for example, put the lines into the file **mips.ac**:
 
-```bash
+```c
 // Instruction Cache
 ac_icache   IC("2w", 128, 32, "wb", "fifo");
 // Data Cache
