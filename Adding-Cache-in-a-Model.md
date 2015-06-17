@@ -12,7 +12,7 @@ The arguments for cache are:
 * **number of blocks**
 * **block size:** size (in units of DATA) of each block 
 * **write policy:** "wb" or "wt"
-* **replacement policy:** "fifo", "lru", or "random"
+* **replacement policy:** "fifo", "lru", or "random". In case of a direct mapped cache, use "none" as replacment policy. 
 
 
 
