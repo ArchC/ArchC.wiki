@@ -14,7 +14,14 @@ The arguments for cache are:
 * **write policy:** "wb" or "wt"
 * **replacement policy:** "fifo", "lru", "random" or "none" (to direct mapped cache)
 
+In the same file, inside of **ARCH_CTOR(mips)** block, add the binds:
 
+```c
+    IC.bindTo(DM);
+    DC.bindTo(DM);
+```
+
+The argument to **bindTo** is the Memory Unit.
 
 
 
