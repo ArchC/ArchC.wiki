@@ -8,11 +8,11 @@ ac_dcache   DC("2w", 512, 32, "wt", "fifo");
 ```
 
 The arguments for cache are: 
-* **assossiativity:** number of blocks in a set. If associativity == 1, use "dm" (direct mapped) 
+* **assossiativity:** number of blocks in a set. Use "dm" (direct mapped) to associativity == 1.  
 * **number of blocks**
 * **block size:** size (in units of DATA) of each block 
 * **write policy:** "wb" or "wt"
-* **replacement policy:** "fifo", "lru", or "random". In case of a direct mapped cache, use "none" as replacment policy. 
+* **replacement policy:** "fifo", "lru", "random" or "none" (in case of a direct mapped cache)
 
 
 
