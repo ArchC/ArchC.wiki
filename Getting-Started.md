@@ -19,4 +19,4 @@ $ cd quickstart-archc
 
 **2)** Get the SystemC library:
 
-The interpreted simulators require the software SystemC to be installed. Please download the systemc-2.3.1.tgz from [SystemC website](http://www.accellera.org/downloads/standards/systemc). After downloading it, you can install the package
+The interpreted simulators require the software SystemC to be installed. Please download the **SystemC 2.3.1** from [SystemC website](http://www.accellera.org/downloads/standards/systemc). After downloading it, you can install the package
