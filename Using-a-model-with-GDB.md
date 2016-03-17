@@ -18,7 +18,7 @@ make
 * Running the  "gdb-multiarch." The SHA binary set the symbols inside GDB.:
 
 ```bash
-gdb-multiarch $SHA_DIR/sha
+gdb-multiarch --args $SHA_DIR/sha
 
 ```
 
