@@ -3,21 +3,32 @@ Before starting, look the '[Getting Started](http://archc.lsc.ic.unicamp.br/doc.
 *  Generating a new MIPS simulator from ArchC MIPS model but with -gdb flag:
 
 ```bash
-$ cd $MIPS_MODEL_DIR
-$ make distclean             # To clean all previous simulator files
-$ acsim mips.ac -abi -gdb    # Enable the GDB port to connect
-$ make
+cd $MIPS_MODEL_DIR
+make distclean             # To clean all previous simulator files
+acsim mips.ac -abi -gdb    # Enable the GDB port to connect
+make
 ```
 
-* Running the simulator with the SHA binary. The simulator will stop and wait the GDB connection:
+* Running the simulator with the SHA binary. The simulator will stop and wait for the GDB connection:
 
 ```bash
 ./mips.x -- $SHA_DIR/sha
 ```
 
-* Running the  "gdb-multiarch." The SHA binary is an input to set the symbols inside GDB. 
+* Running the  "gdb-multiarch." The SHA binary set the symbols inside GDB.:
 
 ```bash
+gdb-multiarch $SHA_DIR/sha
+
+```
+
+*Connecting the GDB with ArchC:
+
+```bash
+(gdb) target remote localhost:5000
+```
+
+After this point, you can use the GDB commands to guide your execution and debugging applications. If the symbols was not read, it's because the binary has not debugging information. So recompile the binary with the '-g' cross-compiler flag. 
 
 
 
