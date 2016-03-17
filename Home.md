@@ -1,1 +1,1 @@
-Welcome to the ArchC wiki
+Welcome to the ArchC wiki!
