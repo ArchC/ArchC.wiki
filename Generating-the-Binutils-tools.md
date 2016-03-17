@@ -14,7 +14,7 @@ $ make install
 $ . env.sh
 ```
 
-* Patch the Binutils source code to ''mips'' model, as example. To avoid the conflicts with the existence of ''mips'' name inside Binutils source code, we changed it to ''mips_1'' with the flag "-a".
+* Patch the Binutils source code to ''mips'' model, as an example. To avoid the conflicts with the existence of ''mips'' name inside Binutils source code, we changed it to ''mips_1'' with the flag "-a".
 
 ```bash
 $ cd $MIPS_MODEL_DIR
