@@ -40,8 +40,8 @@ cd ..
 tar -xvf ArchC-2.4.1.tar.gz
 cd ArchC-2.4.1
 ./autogen.sh
-INSTALLDIR=$(pwd)/../acinstall           # Set installdir to the parent folder, subfolder install
-SYSTEMCPATH=$(pwd)/../systemcinstall     # Where we previously installed SystemC
+INSTALLDIR=$(pwd)/../acinstall         # Where the ArchC will be installed
+SYSTEMCPATH=$(pwd)/../systemcinstall   # Where the SystemC was installed
 ./configure --prefix=$INSTALLDIR --with-systemc=$SYSTEMCPATH
 make
 make install
@@ -82,7 +82,8 @@ tar -xvf MipsMibench.tar.bz2
 **4)** Run the SHA program from the Mibench MIPS package you just downloaded, using your new simulator:
 
 ```bash
-mips-2.4.0/mips.x -- MipsMibench/security/sha/sha MipsMibench/security/sha/input_small.asc
+mips-2.4.0/mips.x -- MipsMibench/security/sha/sha \
+                     MipsMibench/security/sha/input_small.asc
 cd mibench/security/sha/bin
 ```
 
