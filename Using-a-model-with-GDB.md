@@ -12,7 +12,7 @@ make
 * Running the simulator with the SHA binary. The simulator will stop and wait for the GDB connection:
 
 ```bash
-./mips.x -- $SHA_DIR/sha
+./mips.x -- $SHA_DIR/sha $SHA_DIR/input_small.asc
 ```
 
 * Running the  "gdb-multiarch." The SHA binary set the symbols inside GDB.:
