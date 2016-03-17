@@ -47,7 +47,7 @@ make
 make install
 source env.sh         # Configure your PATH environment
 cd ..                 # Return to prev dir
-acsim -h              # Check if it 
+acsim -h              # Check the ArchC installation
 ```
 
 ### C) Simulators
