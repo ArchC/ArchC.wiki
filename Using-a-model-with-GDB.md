@@ -28,7 +28,7 @@ gdb-multiarch $SHA_DIR/sha
 (gdb) target remote localhost:5000
 ```
 
-After this point, you can use the GDB commands to guide your execution and debugging applications. If the symbols was not read, it's because the binary has not debugging information. So recompile the binary with the '-g' cross-compiler flag. 
+After this point, you can use the GDB commands to guide your execution and debugging applications. If the symbols were not read, it's because the binary lacks debugging information. In this case, recompile the binary with the '-g' cross-compiler flag. 
 
 
 
