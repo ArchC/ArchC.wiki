@@ -22,7 +22,7 @@ gdb-multiarch $SHA_DIR/sha
 
 ```
 
-*Connecting the GDB with ArchC:
+* Connecting the GDB with ArchC:
 
 ```bash
 (gdb) target remote localhost:5000
