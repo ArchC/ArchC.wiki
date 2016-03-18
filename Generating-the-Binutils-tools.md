@@ -11,7 +11,7 @@ http://ftp.gnu.org/gnu/binutils/
 ```bash
 cd $ARCHC_SRC_DIR
 make distclean        # To clean all previous compilation
-./configure --prefix=$ARCHC_DIR --with-systemc=$SYSTEMC_DIR \
+./configure --prefix=$ARCHC_DIR --with-systemc=$SYSTEMC_DIR    \
                                 --with-binutils=$BINUTILS_SRC_DIR
 make
 make install 
@@ -31,7 +31,8 @@ acbingen.sh -a mips_1 -f mips.ac
 cd $MIPS_MODEL_DIR
 mkdir build-binutils
 cd build-binutils
-CFLAGS="-w -g -O2" $BINUTILS_SRC_DIR/configure --target=mips_1-elf --prefix=$MIPS_MODEL_DIR/binutils
+CFLAGS="-w -g -O2" $BINUTILS_SRC_DIR/configure --target=mips_1-elf   \
+                                     --prefix=$MIPS_MODEL_DIR/binutils
 make 
 make install
 ```
