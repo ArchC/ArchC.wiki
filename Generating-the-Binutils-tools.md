@@ -1,3 +1,5 @@
+Before starting, look the '[Getting Started](https://github.com/ArchC/ArchC/wiki/Getting-Started)' page and make sure that the simulator was generated correctly. Here, we'll use the 'MIPS' model as an example.
+
 * Download the Binutils 2.24 source code and uncompress it. 
 
 ```bash
@@ -7,14 +9,16 @@ http://ftp.gnu.org/gnu/binutils/
 * Build and Install the ArchC setting the Binutils path dir:
 
 ```bash
-$ cd $ARCHC_SRC_DIR
-$ ./configure --prefix=$ARCHC_DIR --with-systemc=$SYSTEMC_DIR --with-binutils=$BINUTILS_SRC_DIR
+cd $ARCHC_SRC_DIR
+make distclean        # To clean all previous compilation
+$ ./configure --prefix=$ARCHC_DIR --with-systemc=$SYSTEMC_DIR \
+                                  --with-binutils=$BINUTILS_SRC_DIR
 $ make
 $ make install 
 $ . env.sh
 ```
 
-* Patch the Binutils source code to ''mips'' model, as an example. To avoid the conflicts with the existence of ''mips'' name inside Binutils source code, we changed it to ''mips_1'' with the flag "-a".
+* Patch the Binutils source code to ArchC MIPS model. To avoid the conflicts with the real MIPS name inside Binutils source code, we changed it to ``mips_1`` with the flag ``-a``.
 
 ```bash
 $ cd $MIPS_MODEL_DIR
@@ -32,10 +36,9 @@ $ make
 $ make install
 ```
 
-* Now, the Binutils tools to "mips" models will be in:
+* Now, the Binutils tools to ArchC MIPS models will be in:
 
 ```bash
 $ ls $MIPS_MODEL_DIR/binutils/bin
 ```
-
 
