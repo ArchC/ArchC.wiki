@@ -18,7 +18,7 @@ make install
 . env.sh
 ```
 
-* Patch the Binutils source code to ArchC MIPS model. To avoid the conflicts with the real MIPS name inside Binutils source code, we changed it to ``mips_1`` with the flag ``-a``.
+* Patching the Binutils source code using the ArchC MIPS model. To avoid the conflicts with the real MIPS name inside Binutils, we changed it to ``mips_1`` with the flag ``-a``.
 
 ```bash
 cd $MIPS_MODEL_DIR
@@ -37,7 +37,7 @@ make
 make install
 ```
 
-* Now, the Binutils tools to ArchC MIPS models will be in:
+* Now, the Binutils tools for the ArchC MIPS model will be in:
 
 ```bash
 ls $MIPS_MODEL_DIR/binutils/bin
