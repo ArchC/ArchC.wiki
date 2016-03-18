@@ -32,7 +32,7 @@ cd $MIPS_MODEL_DIR
 mkdir build-binutils
 cd build-binutils
 CFLAGS="-w -g -O2" $BINUTILS_SRC_DIR/configure --target=mips_1-elf   \
-                                     --prefix=$MIPS_MODEL_DIR/binutils
+                                               --prefix=$MIPS_MODEL_DIR/binutils
 make 
 make install
 ```
