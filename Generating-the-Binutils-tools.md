@@ -12,7 +12,7 @@ http://ftp.gnu.org/gnu/binutils/
 cd $ARCHC_SRC_DIR
 make distclean        # To clean all previous compilation
 ./configure --prefix=$ARCHC_DIR --with-systemc=$SYSTEMC_DIR \
-                                  --with-binutils=$BINUTILS_SRC_DIR
+                                --with-binutils=$BINUTILS_SRC_DIR
 make
 make install 
 . env.sh
