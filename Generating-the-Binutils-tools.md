@@ -6,7 +6,7 @@ Before starting, look the '[Getting Started](https://github.com/ArchC/ArchC/wiki
 http://ftp.gnu.org/gnu/binutils/
 ```
 
-* Build and Install the ArchC setting the Binutils path dir:
+* Build and Install the ArchC setting the Binutils source code path:
 
 ```bash
 cd $ARCHC_SRC_DIR
