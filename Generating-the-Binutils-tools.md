@@ -1,4 +1,4 @@
-Before starting, look the '[Getting Started](https://github.com/ArchC/ArchC/wiki/Getting-Started)' page and make sure that the simulator was generated correctly. Here, we'll use the 'MIPS' model as an example.
+Before starting, look the [Getting Started](https://github.com/ArchC/ArchC/wiki/Getting-Started) page and make sure that the simulator was generated correctly. Here, we'll use the 'MIPS' model as an example.
 
 * Download the Binutils 2.24 source code and uncompress it. 
 
@@ -35,7 +35,7 @@ cd $MIPS_MODEL_DIR
 mkdir build-binutils
 cd build-binutils
 CFLAGS="-w -g -O2" $BINUTILS_SRC_DIR/configure --target=mips_1-elf   \
-                                               --prefix=$MIPS_MODEL_DIR/binutils
+                                             --prefix=$MIPS_MODEL_DIR/binutils
 make 
 make install
 ```
