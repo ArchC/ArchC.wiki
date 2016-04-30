@@ -1,0 +1,1 @@
+In this how-to, we'll use the  [ CrossTool-NG tools | http://crosstool-ng.org/ ] to generate the cross-compilers for ISA which is known by the GCC.
