@@ -5,6 +5,5 @@ In this tutorial, we'll use the  [[ CrossTool-NG tools | http://crosstool-ng.org
 * Clone the CrossTool-NG project and use the version 1.22:
 
 ```bash
-git clone --branch crosstool-ng-1.22.0  \ 
-                        https://github.com/crosstool-ng/crosstool-ng.git
+git clone --branch crosstool-ng-1.22.0 git@github.com:crosstool-ng/crosstool-ng
 ``` 
