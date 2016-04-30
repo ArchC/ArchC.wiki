@@ -1,1 +1,3 @@
-In this how-to, we'll use the  [[ CrossTool-NG tools | http://crosstool-ng.org/ ]] to generate the cross-compilers for ISA which is known by the GCC.
+ArchC can describe many Instruction-Set Architecture (ISA). If the model describes an ISA known by GCC, like ARM, MIPS, PowerPC and SPARC, then you can generate a GCC cross-compilers in normal ways. But if the ArchC models describe an unknown ISA, you must use the ArchC Compiler Generator (ACCGen). 
+
+In this tutorial, we'll use the  [[ CrossTool-NG tools | http://crosstool-ng.org/ ]] to generate the cross-compilers for ISA which is known by the GCC. We'll use the MIPS model as example. 
