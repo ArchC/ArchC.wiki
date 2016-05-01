@@ -28,5 +28,10 @@ export PATH=$HOME/x-tools/mips-newlib-elf/bin:$PATH
 
 [1] The MIPS configuration was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. To generate ARM, PowerPC and SPARC cross-compiler, click [[ here ]] for the configurations.
 
-[2]  The cross-compiler will be installed in the ``$HOME/x-tools/mips-newlib-elf``
+[2]  The cross-compiler will be installed in the ``$HOME/x-tools/mips-newlib-elf/``
 
+
+* Check if the cross-compiler is working
+```bash
+mips-newlib-elf-gcc --version
+```
