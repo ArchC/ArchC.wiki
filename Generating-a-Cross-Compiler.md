@@ -11,21 +11,17 @@ cd crosstool-ng
 cd ..
 ``` 
 
-* Creating the Crosstool-ng execution environment
+* Generating the MIPS cross-compiler
+
 ```bash
+# Creating the execution environment
 mkdir -p ${CT_ENV} && cd ${CT_ENV}
 # Getting the MIPS configuration
 wget ...  -O .config
 # Cleaning the LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=
-```
-
-The MIPS configuration was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. Check this command to see all the crosstool-ng possibilities. For other ISA's, click [[ here ]].
-
-* Generating the MIPS cross-compiler
-
-```bash
 # Building the cross-compiler using the .config file
 ${CROSSTOOL_DIR}/bin/ct-ng build
 ```
-```
+
+The MIPS configuration was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. Click [[ here ]] for other ISA configurations.
