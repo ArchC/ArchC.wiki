@@ -19,8 +19,6 @@ mkdir -p ${CT_ENV} && cd ${CT_ENV}
 export LD_LIBRARY_PATH=
 # Getting the MIPS config
 wget ...  -O .config
-# Check the tuple of the .config file
-${CROSSTOOL_DIR}/bin/ct-ng show-tuple
 # Building the cross-compiler
 ${CROSSTOOL_DIR}/bin/ct-ng build
 ```
@@ -30,7 +28,8 @@ The MIPS config was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menucon
 
 * Set the cross-compiler tuple used in MIPS config
 ```bash
-export MIPS_TUPLE="mips-newlib-elf"
+export MIPS_TUPLE=$( ${CROSSTOOL_DIR}/bin/ct-ng show-tuple )
+echo $MIPS_TUPLE
 ```
 
 * Set the cross-compiler binaries in the PATH 
