@@ -22,8 +22,7 @@ export LD_LIBRARY_PATH=
 ${CROSSTOOL_DIR}/bin/ct-ng build
 ```
 
-The MIPS configuration was created by ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. Check this command to see all the crosstool-ng possibilities. Click [[ here ]] to get the configuration files for other ISA's. 
-
+The MIPS configuration was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. Check this command to see all the crosstool-ng possibilities. Click [[ here ]] to get other configuration files.
 
 
 
