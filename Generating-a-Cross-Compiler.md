@@ -23,7 +23,9 @@ wget ...  -O .config
 ${CROSSTOOL_DIR}/bin/ct-ng build
 ```
 
-The MIPS config was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. ARM, PowerPC and SPARC configurations can be found [[ here ]]. Or execute the ``menuconfig`` to explore the crosstool-ng options. 
+The MIPS config was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. ARM, PowerPC and SPARC configurations can be found [[ here ]]. Or execute the ``menuconfig`` to explore the crosstool-ng options.
+
+The ArchC uses 'newlib' insted of 'uglibc' in the cross-compilers. So, the MIPS config set 'newlib' in 'Library C' section. To use 'uglibc', the ArchC simulator must implement some linux behaviors and we are working to make it possible (see the ARM System model). 
 
 
 * Set the cross-compiler tuple used in MIPS config
