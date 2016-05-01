@@ -1,6 +1,6 @@
 ArchC can describe a bunch of Instruction-Set Architecture (ISA). If the model describes an ISA known by GCC (like ARM, MIPS, PowerPC and SPARC), then you can generate a GCC cross-compilers in the normal ways, linking the ArchC Syscall in the end of the process. But if the ArchC models describe an unknown ISA, you must use the ArchC Compiler Generator (ACCGen), not covered here. 
 
-In this tutorial, we'll use the  [[ CrossTool-NG tools | http://crosstool-ng.org/ ]] to generate a cross-compiler for the MIPS models, which is an ISA known by the GCC.
+In this tutorial, we'll use the  [[ CrossTool-NG tools | http://crosstool-ng.org/ ]] to generate a cross-compiler for the MIPS models, which is an ISA known by the GCC. The cross-compiler tuple used was "mips-newlib-elf."
 
 * Clone the CrossTool-NG project using the version 1.20, compile and install it. 
 
@@ -16,22 +16,31 @@ cd ..
 ```bash
 # Creating the execution environment
 mkdir -p ${CT_ENV} && cd ${CT_ENV}
-# Getting the MIPS configuration [1]
-wget ...  -O .config
-# Cleaning the LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=
-# Building the cross-compiler using the .config file
+# Getting the MIPS config
+wget ...  -O .config
+# Check the tuple of the .config file
+${CROSSTOOL_DIR}/bin/ct-ng show-tuple
+# Building the cross-compiler
 ${CROSSTOOL_DIR}/bin/ct-ng build
-# Set the cross-compiler in the PATH [2]
+# Set the cross-compiler in the PATH 
 export PATH=$HOME/x-tools/mips-newlib-elf/bin:$PATH 
 ```
 
-[1] The MIPS configuration was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. To generate ARM, PowerPC and SPARC cross-compiler, click [[ here ]] for the configurations.
-
-[2]  The cross-compiler will be installed in the ``$HOME/x-tools/mips-newlib-elf/``
-
+The MIPS config was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. To generate ARM, PowerPC and SPARC cross-compiler, click [[ here ]] for the configurations.
 
 * Check if the cross-compiler is working
 ```bash
 mips-newlib-elf-gcc --version
 ```
+* Generating the ArchC Syscall Library
+```bash
+# go to ArchC syscall
+cd ${ARCHC_SRC_DIR}/src/aclib/ac_syscall/libac_sysc
+# Compile the 'libac_sysc.a' using the MIPS tuple
+make TARGET=mips-newlib-elf
+# Copy the syscall lib to cross-compiler
+cp libac_sysc.a $HOME/x-tools/mips-newlib-elf/mips-newlib-elf/lib/
+```
+
+* To be continue...
