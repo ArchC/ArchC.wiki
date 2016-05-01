@@ -11,7 +11,7 @@ cd crosstool-ng
 cd ..
 ``` 
 
-* Creating the Crosstool-ng Execution environment
+* Creating the Crosstool-ng execution environment
 ```bash
 mkdir -p ${CT_ENV} && cd ${CT_ENV}
 # Getting the MIPS configuration
