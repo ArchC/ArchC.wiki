@@ -28,13 +28,13 @@ The MIPS config was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menucon
 
 * Set the cross-compiler tuple used in MIPS config
 ```bash
-export MIPS_TUPLE=$( ${CROSSTOOL_DIR}/bin/ct-ng show-tuple )
-echo $MIPS_TUPLE
+export CROSS_TUPLE=$( ${CROSSTOOL_DIR}/bin/ct-ng show-tuple )
+echo $CROSS_TUPLE
 ```
 
 * Set the cross-compiler binaries in the PATH 
 ```bash 
-export PATH=$HOME/x-tools/$MIPS_TUPLE/bin:$PATH 
+export PATH=$HOME/x-tools/$CROSS_TUPLE/bin:$PATH 
 ```
 
 * Check if the cross-compiler is working
@@ -45,10 +45,10 @@ mips-newlib-elf-gcc --version
 ```bash
 # go to ArchC syscall
 cd ${ARCHC_SRC_DIR}/src/aclib/ac_syscall/libac_sysc
-# Compile the 'libac_sysc.a' using the MIPS tuple
-make TARGET=$MIPS_TUPLE
+# Compile the 'libac_sysc.a' using the tuple as TARGET
+make TARGET=$CROSS_TUPLE
 # Copy the syscall lib to cross-compiler
-cp libac_sysc.a $HOME/x-tools/$MIPS_TUPLE/$MIPS_TUPLE/lib/
+cp libac_sysc.a $HOME/x-tools/$CROSS_TUPLE/$CROSS_TUPLE/lib/
 ```
 
 * To be continue...
