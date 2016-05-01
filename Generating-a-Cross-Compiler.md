@@ -39,7 +39,7 @@ export PATH=$HOME/x-tools/$CROSS_TUPLE/bin:$PATH
 
 * Check if the cross-compiler is working
 ```bash
-mips-newlib-elf-gcc --version
+mips-newlib-elf-gcc -v
 ```
 * Generating the ArchC Syscall Library
 ```bash
