@@ -1,6 +1,6 @@
 ArchC can describe a bunch of Instruction-Set Architecture (ISA). If the model describes an ISA known by GCC (like ARM, MIPS, PowerPC and SPARC), then you can generate a GCC cross-compilers in the normal ways, linking the ArchC Syscall in the end of the process. But if the ArchC models describe an unknown ISA, you must use the ArchC Compiler Generator (ACCGen), not covered here. 
 
-In this tutorial, we'll use the  [[ CrossTool-NG tools | http://crosstool-ng.org/ ]] to generate a cross-compiler for the MIPS models, which is an ISA known by the GCC. The cross-compiler tuple used was "mips-newlib-elf."
+In this tutorial, we'll use the  [[ CrossTool-NG tools | http://crosstool-ng.org/ ]] to generate a cross-compiler for the MIPS models, which is an ISA known by the GCC. 
 
 * Clone the CrossTool-NG project using the version 1.20, compile and install it. 
 
@@ -23,11 +23,20 @@ wget ...  -O .config
 ${CROSSTOOL_DIR}/bin/ct-ng show-tuple
 # Building the cross-compiler
 ${CROSSTOOL_DIR}/bin/ct-ng build
-# Set the cross-compiler in the PATH 
-export PATH=$HOME/x-tools/mips-newlib-elf/bin:$PATH 
 ```
 
 The MIPS config was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. ARM, PowerPC and SPARC configurations can be found [[ here ]]. Or execute the ``menuconfig`` to explore the crosstool-ng options. 
+
+
+* Set the cross-compiler tuple used in MIPS config
+```bash
+export MIPS_TUPLE="mips-newlib-elf"
+```
+
+* Set the cross-compiler binaries in the PATH 
+```bash 
+export PATH=$HOME/x-tools/$MIPS_TUPLE/bin:$PATH 
+```
 
 * Check if the cross-compiler is working
 ```bash
