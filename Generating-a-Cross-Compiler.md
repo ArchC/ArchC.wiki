@@ -13,11 +13,12 @@ cd ..
 
 * Creating the Crosstool-ng Execution environment
 ```bash
-mkdir -p exec_env && cd exec_env
+mkdir -p ${CT_ENV} && cd ${CT_ENV}
 # Getting the MIPS configuration
 wget ...  -O .config
 # Cleaning the LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=
+# Building the cross-compiler using the .config file
 ${CROSSTOOL_DIR}/bin/ct-ng build
 ```
 
