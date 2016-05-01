@@ -47,9 +47,9 @@ mips-newlib-elf-gcc --version
 # go to ArchC syscall
 cd ${ARCHC_SRC_DIR}/src/aclib/ac_syscall/libac_sysc
 # Compile the 'libac_sysc.a' using the MIPS tuple
-make TARGET=mips-newlib-elf
+make TARGET=$MIPS_TUPLE
 # Copy the syscall lib to cross-compiler
-cp libac_sysc.a $HOME/x-tools/mips-newlib-elf/mips-newlib-elf/lib/
+cp libac_sysc.a $HOME/x-tools/$MIPS_TUPLE/$MIPS_TUPLE/lib/
 ```
 
 * To be continue...
