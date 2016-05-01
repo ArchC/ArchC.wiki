@@ -27,7 +27,7 @@ ${CROSSTOOL_DIR}/bin/ct-ng build
 export PATH=$HOME/x-tools/mips-newlib-elf/bin:$PATH 
 ```
 
-The MIPS config was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. To generate ARM, PowerPC and SPARC cross-compiler, click [[ here ]] for the configurations.
+The MIPS config was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. ARM, PowerPC and SPARC configurations can be found [[ here ]]. Or execute the ``menuconfig`` to explore the crosstool-ng options. 
 
 * Check if the cross-compiler is working
 ```bash
