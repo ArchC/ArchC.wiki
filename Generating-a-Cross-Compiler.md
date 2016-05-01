@@ -16,12 +16,17 @@ cd ..
 ```bash
 # Creating the execution environment
 mkdir -p ${CT_ENV} && cd ${CT_ENV}
-# Getting the MIPS configuration
+# Getting the MIPS configuration*
 wget ...  -O .config
 # Cleaning the LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=
 # Building the cross-compiler using the .config file
 ${CROSSTOOL_DIR}/bin/ct-ng build
+# Set the cross-compiler in the PATH
+export PATH=$HOME/x-tools/mips-newlib-elf/bin:$PATH
 ```
 
-The MIPS configuration was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. To generate ARM, PowerPC and SPARC cross-compiler, click [[ here ]] for configurations.
+*The MIPS configuration was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. To generate ARM, PowerPC and SPARC cross-compiler, click [[ here ]] for the configurations.
+
+
+
