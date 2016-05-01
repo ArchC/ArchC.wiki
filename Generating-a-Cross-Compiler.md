@@ -2,10 +2,10 @@ ArchC can describe a bunch of Instruction-Set Architecture (ISA). If the model d
 
 In this tutorial, we'll use the  [[ CrossTool-NG tools | http://crosstool-ng.org/ ]] to generate a cross-compiler for the MIPS models, which is an ISA known by the GCC.
 
-* Clone the CrossTool-NG project using the version 1.22, compile and install it. 
+* Clone the CrossTool-NG project using the version 1.20, compile and install it. 
 
 ```bash
-git clone --branch crosstool-ng-1.22.0 git@github.com:crosstool-ng/crosstool-ng
+git clone --branch crosstool-ng-1.20.0 git@github.com:crosstool-ng/crosstool-ng
 cd crosstool-ng
 ./bootstrap && ./configure --prefix=${CROSSTOOL_DIR}
 cd ..
@@ -22,7 +22,7 @@ export LD_LIBRARY_PATH=
 ${CROSSTOOL_DIR}/bin/ct-ng build
 ```
 
-The MIPS configuration was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. Check this command to see all the crosstool-ng possibilities. Click [[ here ]] to get other configuration files.
+The MIPS configuration was created by us using the ``${CROSSTOOL_DIR}/bin/ct-ng menuconfig``. Check this command to see all the crosstool-ng possibilities. For other ISA's, click [[ here ]].
 
 
 
