@@ -10,7 +10,7 @@ cd crosstool-ng
 ./bootstrap && ./configure --prefix=${CROSSTOOL_DIR}
 make
 make install
-cd ..
+cd -
 ``` 
 
 * Generating the MIPS cross-compiler
@@ -48,11 +48,26 @@ mips-newlib-elf-gcc -v
 * Generating the ArchC Syscall Library
 ```bash
 # go to ArchC syscall
-cd ${ARCHC_SRC_DIR}/src/aclib/ac_syscall/libac_sysc
+ARCHC_SYSC_DIR=${ARCHC_SRC_DIR}/src/aclib/ac_syscall/libac_sysc/
+cd $ARCHC_SYSC_DIR
 # Compile the 'libac_sysc.a' using the tuple as TARGET
 make TARGET=$CROSS_TUPLE
-# Copy the syscall lib to cross-compiler
-cp libac_sysc.a $HOME/x-tools/$CROSS_TUPLE/$CROSS_TUPLE/lib/
+cd -
 ```
 
-* To be continue...
+* Specializing the GCC cross-compiler to ArchC simulators
+```bash
+# Copy the ArchC syscall lib to cross-compiler
+cp ${ARCHC_SYSC_DIR}/libac_sysc.a $HOME/x-tools/$CROSS_TUPLE/$CROSS_TUPLE/lib/
+# Defining the section addresses using a *archc spec* and a start up object
+wget ... 
+cd ac_specs/mips
+mips-newlib-elf-gcc ac_start.s -c
+cp ac_start.o archc $HOME/x-tools/$CROSS_TUPLE/$CROSS_TUPLE/lib/
+```
+
+* Testing the GCC cross-compiler
+```bash
+mips-newlib-elf-gcc -specs=archc hello.c -o prog
+$ARCHC_MIPS_SIM_DIR/mips.x -- prog
+```
