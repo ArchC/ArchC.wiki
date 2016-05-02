@@ -59,7 +59,7 @@ cd -
 ```bash
 # Copy the ArchC syscall lib to cross-compiler
 cp ${ARCHC_SYSC_DIR}/libac_sysc.a $HOME/x-tools/$CROSS_TUPLE/$CROSS_TUPLE/lib/
-# Defining the section addresses using a *archc spec* and a start up object
+# Defining the section addresses using a 'archc spec' file and a start up object
 wget ... 
 cd ac_specs/mips
 mips-newlib-elf-gcc ac_start.s -c
