@@ -48,7 +48,7 @@ mips-newlib-elf-gcc -v
 * Generating the ArchC Syscall Library
 ```bash
 # go to ArchC syscall
-ARCHC_SYSC_DIR=${ARCHC_SRC_DIR}/src/aclib/ac_syscall/libac_sysc/
+export ARCHC_SYSC_DIR=${ARCHC_SRC_DIR}/src/aclib/ac_syscall/libac_sysc/
 cd $ARCHC_SYSC_DIR
 # Compile the 'libac_sysc.a' using the tuple as TARGET
 make TARGET=$CROSS_TUPLE
