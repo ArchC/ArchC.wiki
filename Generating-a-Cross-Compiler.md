@@ -64,6 +64,7 @@ wget ...
 cd ac_specs/mips
 mips-newlib-elf-gcc ac_start.s -c
 cp ac_start.o archc $HOME/x-tools/$CROSS_TUPLE/$CROSS_TUPLE/lib/
+cd -
 ```
 
 * Testing the GCC cross-compiler
