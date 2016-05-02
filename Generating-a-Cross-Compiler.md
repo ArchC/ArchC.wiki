@@ -8,6 +8,8 @@ In this tutorial, we'll use the  [[ CrossTool-NG tools | http://crosstool-ng.org
 git clone --branch crosstool-ng-1.20.0 git@github.com:crosstool-ng/crosstool-ng
 cd crosstool-ng
 ./bootstrap && ./configure --prefix=${CROSSTOOL_DIR}
+make
+make install
 cd ..
 ``` 
 
