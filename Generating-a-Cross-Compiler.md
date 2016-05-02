@@ -5,7 +5,7 @@ In this tutorial, we'll use the  [[ CrossTool-NG tools | http://crosstool-ng.org
 * Clone the CrossTool-NG project using the version 1.20, compile and install it. 
 
 ```bash
-git clone --branch crosstool-ng-1.20.0 git@github.com:crosstool-ng/crosstool-ng
+git clone --branch crosstool-ng-1.22.0 git@github.com:crosstool-ng/crosstool-ng
 cd crosstool-ng
 ./bootstrap && ./configure --prefix=${CROSSTOOL_DIR}
 make
@@ -19,7 +19,7 @@ cd ..
 # Creating the execution environment
 mkdir -p ${CT_ENV} && cd ${CT_ENV}
 export LD_LIBRARY_PATH=
-# Getting the MIPS config
+# Getting the MIPS config for crosstool-ng-1.22.0
 wget ...  -O .config
 # Building the cross-compiler
 ${CROSSTOOL_DIR}/bin/ct-ng build
