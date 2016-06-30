@@ -1,4 +1,5 @@
 To make contributions you should:
+
 1. Fork the repository.
 1. Create a new branch to commit your changes (I will explain it below).
 1. Make commits in series as short as possible - avoid adding a lot of unrelated patches in the branch.
