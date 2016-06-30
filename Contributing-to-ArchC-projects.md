@@ -18,6 +18,7 @@ git checkout -b <new-branch>
 git pull https://github.com/<user>/<project>.git <branch>
 git chechout master
 git rebase <new-branch>
+git branch -d <new-branch>
 git push 
 ```
 
