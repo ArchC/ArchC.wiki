@@ -17,7 +17,7 @@ cd -
 
 ```bash
 # Creating the execution environment
-mkdir -p ${CT_ENV} && cd ${CT_ENV}
+mkdir -p ${CROSSTOOL_ENV} && cd ${CROSSTOOL_ENV}
 export LD_LIBRARY_PATH=
 # Getting the MIPS config for crosstool-ng-1.22.0
 wget ...  -O .config
