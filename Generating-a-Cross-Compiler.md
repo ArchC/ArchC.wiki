@@ -58,12 +58,12 @@ cd -
 * Specializing the GCC cross-compiler to ArchC simulators
 ```bash
 # Copy the ArchC syscall lib to cross-compiler
-cp ${ARCHC_SYSC_DIR}/libac_sysc.a $HOME/x-tools/$CROSS_TUPLE/$CROSS_TUPLE/lib/
+cp ${ARCHC_SYSC_DIR}/libac_sysc.a $HOME/x-tools/${CROSS_TUPLE}/${CROSS_TUPLE}/lib/
 # Defining the section addresses using a 'archc spec' file and a start up obj
 wget ... 
 cd ac_specs/mips
 mips-newlib-elf-gcc ac_start.s -c
-cp ac_start.o archc $HOME/x-tools/$CROSS_TUPLE/$CROSS_TUPLE/lib/
+cp ac_start.o archc $HOME/x-tools/${CROSS_TUPLE}/${CROSS_TUPLE}/lib/
 cd -
 ```
 
