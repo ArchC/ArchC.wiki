@@ -38,7 +38,7 @@ echo $CROSS_TUPLE
 
 * Set the cross-compiler binaries in the PATH 
 ```bash 
-export PATH=$HOME/x-tools/$CROSS_TUPLE/bin:$PATH 
+export PATH=~/x-tools/${CROSS_TUPLE}/bin:$PATH 
 ```
 
 * Check if the cross-compiler is working
@@ -58,7 +58,7 @@ cd -
 * Specializing the GCC cross-compiler to ArchC simulators
 ```bash
 # Copy the ArchC syscall lib to cross-compiler
-cp ${ARCHC_SYSC_DIR}/libac_sysc.a $HOME/x-tools/${CROSS_TUPLE}/${CROSS_TUPLE}/lib/
+cp ${ARCHC_SYSC_DIR}/libac_sysc.a ~/x-tools/${CROSS_TUPLE}/${CROSS_TUPLE}/lib/
 # Defining the section addresses using a 'archc spec' file and a start up obj
 wget ... 
 cd ac_specs/mips
