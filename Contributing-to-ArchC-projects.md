@@ -1,4 +1,4 @@
-To make contributions you should:
+#### To make contributions you should:
 
 1. Fork the repository.
 1. Create a new branch to commit your changes (I will explain it below).
@@ -6,7 +6,7 @@ To make contributions you should:
 1. Make a pull request for the selected branch - the pull request subject should be short and descriptive. Issues linked to it should be in its request message, not in the commit messages.
 1. Wait for reviews
 
-### May I fork the repository and commit my changes in the master branch? (#masterbranch)
+#### May I fork the repository and commit my changes in the master branch?
 
 Yes, you can. But it's not recommended. 
 
