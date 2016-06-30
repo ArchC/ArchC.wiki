@@ -24,7 +24,7 @@ The cache arguments are:
 * **write policy:** "wb" or "wt"
 * **replacement policy:** "fifo", "lru", "random" or "none" (to direct mapped cache)
 
-The ``bindTo`` argument is the device just above. The device types can be ``ac_tlm2_nb_port``, ``ac_tlm2_port``, ``ac_mem``.
+The ``bindTo`` argument is the device just above. The device types can be ``ac_tlm2_nb_port``, ``ac_tlm2_port`` and ``ac_mem``.
 
 
 
