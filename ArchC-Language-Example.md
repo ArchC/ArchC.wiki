@@ -21,7 +21,7 @@ lw.set_decoder(op=0x23);
 
 Setting the ``set_decoder`` information is an important step because it'll guide the simulator how to decode the instruction. The ``set_asm`` doesn't have importance to the simulator, but it has to the **ArchC Assembler** tool. So, if your interest is to generate only the simulator, the ``set_asm`` may be ignored. However, the asm information is a good documentation to understand the instruction clearly.
 
-The groups defined in the **Type_I** appears here: ``op, rs, rt, imm``. The ``%reg`` and the ``%imm`` symbols are used by the ArchC Assembler tool and I'll ignore it for now.  The first group of bits is set
+The groups defined in the **Type_I** appears here: ``op, rs, rt, imm``. The ``%reg`` and the ``%imm`` symbols are used by the ArchC Assembler tool and I'll ignore them for now.  The first group of bits is set
 
 
 
