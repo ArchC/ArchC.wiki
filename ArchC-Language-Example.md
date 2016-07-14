@@ -12,7 +12,7 @@ ac_instr<Type_I> lui;
 ```
 
 * Setting information to simulator to decode the instruction
-```c++
+```c
 lui.set_decoder(op=0x0F, rs=0x00);
 ```
 
