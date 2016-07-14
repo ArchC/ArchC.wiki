@@ -1,13 +1,16 @@
 The Official ArchC Language Reference Manual is the [ac_lrm-v2.0.pdf](https://sourceforge.net/projects/archc/files/ac_lrm/2.0/ac_lrm-v2.0.pdf/download), found in the [ArchC Documentation page] (http://archc.lsc.ic.unicamp.br/doc.html). This wiki will complement the information found on it.
 
 * Creating a instruction format
-```
+```bash
 ac_format Type_I  = "%op:6 %rs:5 %rt:5 %imm:16:s";
-
-//%op:6: 1st group of 6 bits is called "op" 
-//%rs:5 and %rt:5: 2nd and 3th groups, 5 bits each, is called "rs" and "rt"
-//%imm:16:s: the last group called "imm" has 16 bits and the value is "signed" 
 ```
+
+%op:6: 1st group of 6 bits is called "op" 
+
+%rs:5 and %rt:5: 2nd and 3th groups, 5 bits each, is called "rs" and "rt"
+
+%imm:16:s: the last group called "imm" has 16 bits and the value is "signed" 
+
 
 
 ac_instr<Type_I> lui;
