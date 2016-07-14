@@ -6,7 +6,6 @@ ac_format Type_I  = "%op:6 %rs:5 %rt:5 %imm:16:s";
 ```
 
   * %op:6: 1st group of 6 bits is called "op" 
-
   * %rs:5 and %rt:5: 2nd and 3th groups, 5 bits each, is called "rs" and "rt"
 
 %imm:16:s: the last group called "imm" has 16 bits and the value is "signed" 
