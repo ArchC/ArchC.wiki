@@ -11,8 +11,13 @@ The **%op:6** symbol represents the 1st group of 6 bits and is called "op". The 
 ac_instr<Type_I> lui;
 ```
 
-
-lui.set_asm("lui %reg, %exp", rt, imm);
+* Setting information to simulator to decode the instruction
+```bash
 lui.set_decoder(op=0x0F, rs=0x00);
+```
 
 move    sp,a0
+
+
+lui.set_asm("lui %reg, %exp", rt, imm);
+
