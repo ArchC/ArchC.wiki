@@ -13,11 +13,15 @@ ac_instr<Type_I> lui;
 
 * Setting information to simulator to decode the instruction
 ```c
+lui.set_asm("lui %reg, %exp", rt, imm);
 lui.set_decoder(op=0x0F, rs=0x00);
 ```
 
-move    sp,a0
+Setting the ``set_decoder`` information is an important step because it'll guide the simulator how to decode the instruction. The ``set_asm`` doesn't have importance to the simulator, but it has to the **ArchC Assembler** tool. So, if your interest is to generate only the simulator, the ``set_asm`` may be ignored. However, the asm information is a good documentation to understand the instruction clearly.
 
+The groups defined in the "Type_I" appears here: ``op, rs, rt, imm``. The ``%reg`` and the ``%exp`` symbols are used by the ArchC Assembler tool and I'll ignore it for now.  
 
-lui.set_asm("lui %reg, %exp", rt, imm);
+```bash
+3c1b8000        lui     k1,0x8000
+```
 
