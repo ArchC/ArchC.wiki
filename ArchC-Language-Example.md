@@ -44,7 +44,7 @@ Setting the ``set_decoder`` information is an important step because it'll guide
 
 The groups defined in the **Type_I** appears here: ``op, rs, rt, imm``. The ``%reg`` and the ``%imm`` symbols are used by the ArchC Assembler tool and I'll ignore them for now.  ``op`` has 6 bits and says to decoder the 
 
-The call to ``lw.set_decoder`` method states that a bit stream coming from memory actually is a ``lw`` instruction if, and only if, the 6 first bits (``op``) contain the value 0x23. Other groups may appear in the "set_decoder" and all of them will be considered too.
+The call to ``lw.set_decoder`` method states that a bit stream coming from memory actually is a ``lw`` instruction if, and only if, the first 6 bits (``op``) contain the value 0x23. Other groups may appear in the "set_decoder" and all of them will be considered too.
 
 
 
