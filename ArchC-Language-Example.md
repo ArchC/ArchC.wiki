@@ -1,8 +1,26 @@
-The Official ArchC Language Reference Manual is the [ac_lrm-v2.0.pdf](https://sourceforge.net/projects/archc/files/ac_lrm/2.0/ac_lrm-v2.0.pdf/download), found in the [ArchC Documentation page] (http://archc.lsc.ic.unicamp.br/doc.html). This wiki will complement the information found on it using an example. I'll create an instruction called **lw** that will load a value from memory to a register. This example is based on **mips** model.
+The Official ArchC Language Reference Manual is the [ac_lrm-v2.0.pdf](https://sourceforge.net/projects/archc/files/ac_lrm/2.0/ac_lrm-v2.0.pdf/download), found in the [ArchC Documentation page] (http://archc.lsc.ic.unicamp.br/doc.html). This wiki will complement the information found on it using an example. I'll create an instruction called **lw** that will load a value from memory to a register. This example will generate a model to a toy architecture called **arc1", based on **mips** model.
 
 ## Generating a simulator
 
-#### Coding the model_isa.ac
+#### Coding the arc1.ac
+
+A simple ``arc1.ac`` is shown below:
+
+```bash
+AC_ARCH(arc1){
+  ac_mem   DM:512M;
+  ac_regbank RB:32;
+  ac_wordsize 32;
+
+  ARCH_CTOR(arc1) {    ac_isa("arc1_isa.ac");
+    set_endian("big");
+  };
+};
+```
+
+This file set the simulator parameters and the variables ``DM`` and ``RB`` will be referenced in the source code of the simulator. We will use these variables to coding the ``arc1_isa.ac``.
+
+#### Coding the arc1_isa.ac
 
 * Creating the instruction format
 ```bash
@@ -26,6 +44,7 @@ Setting the ``set_decoder`` information is an important step because it'll guide
 The groups defined in the **Type_I** appears here: ``op, rs, rt, imm``. The ``%reg`` and the ``%imm`` symbols are used by the ArchC Assembler tool and I'll ignore them for now.  ``op`` has 6 bits and says to decoder the 
 
 The call to ``lw.set_decoder`` method states that a bit stream coming from memory actually is a ``lw`` instruction if, and only if, the 6 first bits (``op``) contain the value 0x23. Other groups may appear in the "set_decoder" and the value of them will be considered. 
+
 
 
 
