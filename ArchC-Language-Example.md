@@ -12,7 +12,8 @@ AC_ARCH(arc1){
   ac_regbank RB:32;
   ac_wordsize 32;
 
-  ARCH_CTOR(arc1) {    ac_isa("arc1_isa.ac");
+  ARCH_CTOR(arc1) { 
+    ac_isa("arc1_isa.ac");
     set_endian("big");
   };
 };
