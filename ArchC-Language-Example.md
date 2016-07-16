@@ -33,8 +33,8 @@ AC_ISA(arc1) {
    ISA_CTOR(arc1) {
       lw.set_asm("lw %reg, %imm (%reg)", rt, imm, rs);
       lw.set_decoder(op=0x23);
-   }
-}
+   };
+};
 ```
 
 Now I'll explain the individual statement.
