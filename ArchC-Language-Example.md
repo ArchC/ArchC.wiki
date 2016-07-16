@@ -42,9 +42,20 @@ lw.set_decoder(op=0x23);
 
 Setting the ``set_decoder`` information is an important step because it'll guide the simulator how to decode the instruction. The ``set_asm`` doesn't have importance to the simulator, but it has to the **ArchC Assembler** tool. So, if your interest is to generate only the simulator, the ``set_asm`` may be ignored. However, the asm information is a good documentation to understand the instruction.
 
-The groups defined in the **Type_I** appears here: ``op, rs, rt, imm``. The ``%reg`` and the ``%imm`` symbols are used by the ArchC Assembler tool and I'll ignore them for now.  ``op`` has 6 bits and says to decoder the 
+The groups defined in the ``Type_I`` appears here: ``op, rs, rt, imm``. The ``%reg`` and the ``%imm`` symbols are used by the ArchC Assembler tool and I'll ignore them for now.  The call to ``lw.set_decoder`` method states that a bit stream coming from memory actually is a ``lw`` instruction if, and only if, the first 6 bits (``op``) contain the value ``0x23``. Other groups may appear in the "set_decoder." 
 
-The call to ``lw.set_decoder`` method states that a bit stream coming from memory actually is a ``lw`` instruction if, and only if, the first 6 bits (``op``) contain the value 0x23. Other groups may appear in the "set_decoder" and all of them will be considered too.
+But what happens when the simulators take an instruction that its first 6 bits starts with ``0x23``? It will execute the instruction behavior, implemented in c++ in the file ``arch1_isa.cpp``.
+
+#### Coding the arc1_isa.cpp
+i
+Until now, only the ``op`` group was used to generate the simulator (remember that ``set_asm`` is not used for this propose). In the behavior implementation file (``arch1_isa.cpp``), the groups ``rs, rt, imm`` are very important because enable to access resources from simulators. See below the ``lw`` behavior:
+
+```bash
+void ac_behavior( lw )
+{
+  RB[rt] = DM.read(RB[rs]+ imm);
+}
+```
 
 
 
