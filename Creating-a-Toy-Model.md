@@ -85,7 +85,7 @@ void ac_behavior( lw )
 The ``ac_behavior( instruction )`` is a generic behavior for all instruction. The ``begin`` and ``end`` behavior is executed in the begin and the end of the simulation, respectively. The ``Type_I`` is a generic behavior for all Type_I instructions. And the ``ac_behavior( lw )`` is the specific behavior of load instruction. 
 
 The ``ac_behavior`` is a Macro and the symbol between the parentheses will be replaced by the correct arguments. 
-These arguments were declared already by us in the ``arc1_isa.ac``: the bits groups from the type. So, the ``lw`` and ``Type_I`` arguments are ``op, rs, rt, imm``. The ``begin`` and ``end`` arguments is always void. The ``instruction`` arguments are the common bits groups from all types. 
+These arguments were declared by us in the ``arc1_isa.ac``: the bits groups from the type. So, the ``lw`` and ``Type_I`` arguments are ``op, rs, rt, imm``. The ``begin`` and ``end`` arguments is always void. The ``instruction`` arguments are the common bits groups from all types. 
 
 
 ```bash
