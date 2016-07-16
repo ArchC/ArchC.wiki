@@ -8,14 +8,14 @@ A simple ``arc1.ac`` is shown below:
 
 ```bash
 AC_ARCH(arc1){
-  ac_mem   DM:512M;
-  ac_regbank RB:32;
-  ac_wordsize 32;
+   ac_mem   DM:512M;
+   ac_regbank RB:32;
+   ac_wordsize 32;
 
-  ARCH_CTOR(arc1) { 
-    ac_isa("arc1_isa.ac");
-    set_endian("big");
-  };
+   ARCH_CTOR(arc1) { 
+     ac_isa("arc1_isa.ac");
+     set_endian("big");
+   };
 };
 ```
 
@@ -63,16 +63,29 @@ The groups defined in the ``Type_I`` appears here: ``op, rs, rt, imm``. The ``%r
 But what happens when the simulators take an instruction that its first 6 bits starts with ``0x23``? It will execute the instruction behavior, implemented in c++ in the file ``arch1_isa.cpp``.
 
 #### Coding the arc1_isa.cpp
-Until now, only the ``op`` group was used to generate the simulator (remember that ``set_asm`` is not used for this propose). In the behavior implementation file (``arch1_isa.cpp``), the groups ``rs, rt, imm`` are very important because enable to access resources from simulators. See below the ``lw`` behavior:
+
+A simple ``arc1_isa.cpp`` is shown below:
 
 ```bash
+#include  "arc1_isa.H"
+#include  "arc1_isa_init.cpp"
+#include  "arc1_bhv_macros.H"
+
+void ac_behavior( instruction ) { }
+void ac_behavior( begin ) { }
+void ac_behavior( end   ) { }
+void ac_behavior( Type_I ) { }
+
 void ac_behavior( lw )
 {
-  RB[rt] = DM.read(RB[rs]+ imm);
+   RB[rt] = DM.read(RB[rs]+ imm);
 }
 ```
 
+The ``ac_behavior( instruction )`` is a generic behavior for all instruction. The ``begin`` and ``end`` behavior is executed in the begin and the end of the simulation, respectively. The ``Type_I`` is a generic behavior for all Type_I instructions. And the ``ac_behavior( lw )`` is the specific behavior of load instruction. 
 
+The ``ac_behavior`` is a Macro and the symbol between the parentheses will be replaced by the correct arguments. 
+These arguments were declared already by us in the ``arc1_isa.ac``: the bits groups from the type. So, the ``lw`` and ``Type_I`` arguments are ``op, rs, rt, imm``. The ``begin`` and ``end`` arguments is always void. The ``instruction`` arguments are the common bits groups from all types. 
 
 
 ```bash
