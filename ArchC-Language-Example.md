@@ -19,7 +19,7 @@ AC_ARCH(arc1){
 };
 ```
 
-This file set the simulator parameters and the variables ``DM`` and ``RB`` will be referenced in the source code of the simulator. We will use these variables to coding the ``arc1_isa.cpp``.
+This file set the simulator parameters. The variables ``DM`` and ``RB`` will be referenced in the source code of the simulator and we will use these variables to coding the ``arc1_isa.cpp``.
 
 #### Coding the arc1_isa.ac
 
