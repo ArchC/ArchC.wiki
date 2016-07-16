@@ -98,7 +98,7 @@ With these 3 files, the ``acsim`` can generate a simulator. We didn't write in t
 acsim arc1.ac -noabi
 ```
 
-## Testing the simulator
+## Common Questions
 
 We say that the ``arc1`` is based on mips. So, we generated a load instruction and we compiled using a MIPS cross-compiler. Using the ``objdump`` tool, we can see this:
 
