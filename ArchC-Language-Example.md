@@ -28,7 +28,6 @@ A simple ``arc1_isa.ac`` is shown below:
 ```bash
 AC_ISA(arc1) {
    ac_format Type_I  = "%op:6 %rs:5 %rt:5 %imm:16:s";
-  
    ac_instr<Type_I> lw;
 
    ISA_CTOR(arc1) {
