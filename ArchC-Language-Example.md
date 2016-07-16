@@ -26,7 +26,6 @@ This file set the simulator parameters. The variables ``DM`` and ``RB`` will be 
 A simple ``arc1_isa.ac`` is shown below:
 
 ```bash
-
 AC_ISA(arc1) {
    ac_format Type_I  = "%op:6 %rs:5 %rt:5 %imm:16:s";
   
@@ -35,10 +34,9 @@ AC_ISA(arc1) {
    lw.set_asm("lw %reg, %imm (%reg)", rt, imm, rs);
    lw.set_decoder(op=0x23);
 }
-
-
 ```
 
+Now I'll explaing the individual lines.
 
 * Creating the instruction format
 ```bash
