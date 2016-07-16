@@ -31,12 +31,14 @@ AC_ISA(arc1) {
   
    ac_instr<Type_I> lw;
 
-   lw.set_asm("lw %reg, %imm (%reg)", rt, imm, rs);
-   lw.set_decoder(op=0x23);
+   ISA_CTOR(arc1) {
+      lw.set_asm("lw %reg, %imm (%reg)", rt, imm, rs);
+      lw.set_decoder(op=0x23);
+   }
 }
 ```
 
-Now I'll explaing the individual lines.
+Now I'll explain the individual statement.
 
 * Creating the instruction format
 ```bash
