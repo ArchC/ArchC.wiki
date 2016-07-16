@@ -57,7 +57,7 @@ lw.set_asm("lw %reg, %imm (%reg)", rt, imm, rs);
 lw.set_decoder(op=0x23);
 ```
 
-Setting the ``set_decoder`` information is an important step because it will guide the simulator how to decode the instruction. The ``set_asm`` doesn't have importance to the simulator, but it has to the **ArchC Assembler** tool. So, if your interest is to generate only the simulator, the ``set_asm`` may be ignored. However, the asm information is a good documentation to understand the instruction.
+Setting the ``set_decoder`` information is an important step because it will guide the simulator to decode the instruction. The ``set_asm`` doesn't have importance to the simulator, but it has to the **ArchC Assembler** tool. So, if your interest is to generate only the simulator, the ``set_asm`` may be ignored. However, the asm information is a good documentation to understand the instruction.
 
 The groups defined in the ``Type_I`` appears here: ``op, rs, rt, imm``. The ``%reg`` and the ``%imm`` symbols are used by the ArchC Assembler tool and we'll ignore them for now.  The call to ``lw.set_decoder`` method states that a bit stream coming from memory actually is a ``lw`` instruction if, and only if, the first 6 bits (``op``) contain the value ``0x23``. Other groups may appear in the "set_decoder." 
 
