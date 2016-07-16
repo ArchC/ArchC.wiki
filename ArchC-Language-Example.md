@@ -1,4 +1,4 @@
-The Official ArchC Language Reference Manual is the [ac_lrm-v2.0.pdf](https://sourceforge.net/projects/archc/files/ac_lrm/2.0/ac_lrm-v2.0.pdf/download), found in the [ArchC Documentation page] (http://archc.lsc.ic.unicamp.br/doc.html). This wiki will complement the information found on it using an example. I'll create an instruction called **lw** that will load a value from memory to a register. This example will generate a model to a toy architecture called **arc1**, based on **mips** model.
+The Official ArchC Language Reference Manual is the [ac_lrm-v2.0.pdf](https://sourceforge.net/projects/archc/files/ac_lrm/2.0/ac_lrm-v2.0.pdf/download), found in the [ArchC Documentation page] (http://archc.lsc.ic.unicamp.br/doc.html). This wiki will complement the information found on it using an example. I'll create an instruction called ``lw`` that will load a value from memory to a register. This example will generate a model to a toy architecture called **arc1**, based on **mips** model.
 
 ## Generating a simulator
 
