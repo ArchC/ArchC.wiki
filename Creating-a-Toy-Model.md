@@ -90,7 +90,7 @@ These arguments were declared by us in the ``arc1_isa.ac``: the bits groups from
 
 The ``lw`` behavior uses the ``rs`` group to access a position in the ``RB`` variable (declared in the ``arc1.ac``), sums the result with the ``imm`` group, and reads a memory position from ``DM``. The result is saved in the variable ``RB`` at ``rt`` position. 
 
-#### Generating a simulator
+#### Generating the simulator
 
 With these 3 files, the ``acsim`` can generate a simulator. We didn't write in the model how to set or get value to syscalls nor how to load an executable in the stack. So, we must use the option ``-noabi`` to indicate to the simulator that an ABI for the syscall emulation was not provided. 
 
@@ -100,7 +100,15 @@ acsim arc1.ac -noabi
 
 ## Testing the simulator
 
+We say that the ``arc1`` is based on mips. So, we generated a load instruction and we compiled using a MIPS cross-compiler. Using the ``objdump`` tool, we can see this:
+
 ```bash
 8c440000        lw      a0,0(v0)
 ```
+
+But, we said that the ``lw`` instruction must have the value 0x23 in the first positions (``op=0x23``) and here we have 0x8c. Why? Remember that ``op`` is a group of 6 bits. So, the first 6 bits must be 0x23:
+```
+0x23 = 100011
+0x8c = 10001100
+``
 
