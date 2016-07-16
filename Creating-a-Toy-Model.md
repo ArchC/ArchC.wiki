@@ -1,4 +1,5 @@
-The Official ArchC Language Reference Manual is the [ac_lrm-v2.0.pdf](https://sourceforge.net/projects/archc/files/ac_lrm/2.0/ac_lrm-v2.0.pdf/download), found in the [ArchC Documentation page] (http://archc.lsc.ic.unicamp.br/doc.html). This wiki will complement the information found on it using an example. I'll create an instruction called ``lw`` that will load a value from memory to a register. This example will generate a model to a toy architecture called **arc1**, based on **mips** model.
+The Official ArchC Language Reference Manual is the [ac_lrm-v2.0.pdf](https://sourceforge.net/projects/archc/files/ac_lrm/2.0/ac_lrm-v2.0.pdf/download), found in the [ArchC Documentation page] (http://archc.lsc.ic.unicamp.br/doc.html). This wiki will complement the information found on it using an example. We'll crate a model to a toy architecture called **arc1**, based on **mips** model.
+The first instruction we'll create is the ``lw`` that loads a value from memory to a register. 
 
 ## Generating a simulator
 
@@ -87,6 +88,7 @@ The ``ac_behavior( instruction )`` is a generic behavior for all instruction. Th
 The ``ac_behavior`` is a Macro and the symbol between the parentheses will be replaced by the correct arguments. 
 These arguments were declared by us in the ``arc1_isa.ac``: the bits groups from the type. So, the ``lw`` and ``Type_I`` arguments are ``op, rs, rt, imm``. The ``begin`` and ``end`` arguments is always void. The ``instruction`` arguments are the common bits groups from all types. 
 
+The ``lw`` behavior uses the ``rs`` group to access a position in the ``RB`` variable (declared in the ``arc1.ac``), sums the result with the ``imm`` group, and reads a memory position from ``DM``. The result is saved in the variable ``RB`` at ``rt`` position. 
 
 ```bash
 8c440000        lw      a0,0(v0)
