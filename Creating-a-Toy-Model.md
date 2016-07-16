@@ -66,7 +66,7 @@ But what happens when the simulators take an instruction that its first 6 bits s
 
 A simple ``arc1_isa.cpp`` is shown below:
 
-```bash
+```c++
 #include  "arc1_isa.H"
 #include  "arc1_isa_init.cpp"
 #include  "arc1_bhv_macros.H"
