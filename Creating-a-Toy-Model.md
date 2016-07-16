@@ -38,7 +38,7 @@ AC_ISA(arc1) {
 };
 ```
 
-Now I'll explain the individual statement.
+Now we'll explain the individual statement.
 
 * Creating the instruction format
 ```bash
@@ -59,7 +59,7 @@ lw.set_decoder(op=0x23);
 
 Setting the ``set_decoder`` information is an important step because it'll guide the simulator how to decode the instruction. The ``set_asm`` doesn't have importance to the simulator, but it has to the **ArchC Assembler** tool. So, if your interest is to generate only the simulator, the ``set_asm`` may be ignored. However, the asm information is a good documentation to understand the instruction.
 
-The groups defined in the ``Type_I`` appears here: ``op, rs, rt, imm``. The ``%reg`` and the ``%imm`` symbols are used by the ArchC Assembler tool and I'll ignore them for now.  The call to ``lw.set_decoder`` method states that a bit stream coming from memory actually is a ``lw`` instruction if, and only if, the first 6 bits (``op``) contain the value ``0x23``. Other groups may appear in the "set_decoder." 
+The groups defined in the ``Type_I`` appears here: ``op, rs, rt, imm``. The ``%reg`` and the ``%imm`` symbols are used by the ArchC Assembler tool and we'll ignore them for now.  The call to ``lw.set_decoder`` method states that a bit stream coming from memory actually is a ``lw`` instruction if, and only if, the first 6 bits (``op``) contain the value ``0x23``. Other groups may appear in the "set_decoder." 
 
 But what happens when the simulators take an instruction that its first 6 bits starts with ``0x23``? It will execute the instruction behavior, implemented in c++ in the file ``arch1_isa.cpp``.
 
@@ -89,6 +89,16 @@ The ``ac_behavior`` is a Macro and the symbol between the parentheses will be re
 These arguments were declared by us in the ``arc1_isa.ac``: the bits groups from the type. So, the ``lw`` and ``Type_I`` arguments are ``op, rs, rt, imm``. The ``begin`` and ``end`` arguments is always void. The ``instruction`` arguments are the common bits groups from all types. 
 
 The ``lw`` behavior uses the ``rs`` group to access a position in the ``RB`` variable (declared in the ``arc1.ac``), sums the result with the ``imm`` group, and reads a memory position from ``DM``. The result is saved in the variable ``RB`` at ``rt`` position. 
+
+#### Generating a simulator
+
+With these 3 files, the ``acsim`` can generate a simulator. We didn't write in the model how to set or get value to syscalls nor how to load an executable in the stack. So, we must use the option ``-noabi`` to indicate to the simulator that an ABI for the syscall emulation was not provided. 
+
+```bash
+acsim arc1.ac -noabi
+```
+
+## Testing the simulator
 
 ```bash
 8c440000        lw      a0,0(v0)
