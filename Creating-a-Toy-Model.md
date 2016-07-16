@@ -1,7 +1,7 @@
 The Official ArchC Language Reference Manual is the [ac_lrm-v2.0.pdf](https://sourceforge.net/projects/archc/files/ac_lrm/2.0/ac_lrm-v2.0.pdf/download), found in the [ArchC Documentation page] (http://archc.lsc.ic.unicamp.br/doc.html). This wiki will complement the information found on it using an example. We'll crate a model to a toy architecture called **arc1**, based on **mips** model.
 The first instruction we'll create is the ``lw`` that loads a value from memory to a register. 
 
-## Generating a simulator
+## Generating the simulator
 
 #### Coding the arc1.ac
 
@@ -110,5 +110,5 @@ But, we said that the ``lw`` instruction must have the value 0x23 in the first p
 ```
 0x23 = 100011
 0x8c = 10001100
-``
+```
 
