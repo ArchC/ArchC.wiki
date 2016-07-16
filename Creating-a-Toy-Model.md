@@ -63,7 +63,6 @@ The groups defined in the ``Type_I`` appears here: ``op, rs, rt, imm``. The ``%r
 But what happens when the simulators take an instruction that its first 6 bits starts with ``0x23``? It will execute the instruction behavior, implemented in c++ in the file ``arch1_isa.cpp``.
 
 #### Coding the arc1_isa.cpp
-i
 Until now, only the ``op`` group was used to generate the simulator (remember that ``set_asm`` is not used for this propose). In the behavior implementation file (``arch1_isa.cpp``), the groups ``rs, rt, imm`` are very important because enable to access resources from simulators. See below the ``lw`` behavior:
 
 ```bash
