@@ -92,7 +92,7 @@ The ``lw`` behavior uses the ``rs`` group to access a position in the ``RB`` var
 
 #### Generating the simulator
 
-With these 3 files, the ``acsim`` can generate a simulator. We didn't write in the model how to set or get value to syscalls nor how to load an executable in the stack. So, we must use the option ``-noabi`` to indicate to the simulator that an ABI for the syscall emulation was not provided. 
+With these 3 files, the ``acsim`` can generate a simulator. We didn't write in this model an ABI for syscall emulation, e.g. how to set or get syscall value or how to load an executable in the stack. So, we must use the option ``-noabi`` to indicate to the simulator that an ABI for the syscall emulation was not provided. 
 
 ```bash
 acsim arc1.ac -noabi
