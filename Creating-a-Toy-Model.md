@@ -1,5 +1,5 @@
-The Official ArchC Language Reference Manual is the [ac_lrm-v2.0.pdf](https://sourceforge.net/projects/archc/files/ac_lrm/2.0/ac_lrm-v2.0.pdf/download), found in the [ArchC Documentation page] (http://archc.lsc.ic.unicamp.br/doc.html). This wiki will complement the information found on it using an example. We'll create a model to a toy architecture called **arc1**, based on **mips** model.
-The first instruction we'll create is the ``lw`` that loads a value from memory to a register. 
+The Official ArchC Language Reference Manual is the [ac_lrm-v2.0.pdf](https://sourceforge.net/projects/archc/files/ac_lrm/2.0/ac_lrm-v2.0.pdf/download), found in the [ArchC Documentation page] (http://archc.lsc.ic.unicamp.br/doc.html). This wiki will complement the information found on it using an example. We'll create a model to a toy architecture called **arc1**, based on the **mips** model.
+The first instruction we'll create is called ``lw``, which loads a value from memory to a register. 
 
 ## Generating the simulator
 
@@ -20,9 +20,9 @@ AC_ARCH(arc1){
 };
 ```
 
-This file set the simulator parameters. The variables ``DM`` and ``RB`` will be referenced in the source code of the simulator and we will use these variables to coding the ``arc1_isa.cpp``.
+This file sets the simulator parameters. The variables ``DM`` and ``RB`` will be referenced in the source code of the simulator and we will use these variables to code ``arc1_isa.cpp``.
 
-#### Coding the arc1_isa.ac
+#### Coding arc1_isa.ac
 
 A simple ``arc1_isa.ac`` is shown below:
 
@@ -38,34 +38,34 @@ AC_ISA(arc1) {
 };
 ```
 
-Now we'll explain the individual statement.
+Now we'll explain each individual statement.
 
 * Creating the instruction format
 ```bash
 ac_format Type_I  = "%op:6 %rs:5 %rt:5 %imm:16:s";
 ```
-The ``%op:6`` symbol represents the 1st group of 6 bits and is called "op". The ``%rs:5`` and ``%rt:5`` symbols represents the 2nd and 3th groups, 5 bits each, and are called "rs" and "rt", respectively. The last symbol ``%imm:16:s`` is the last group of bits and the value is "signed."
+Formats are used to communicate to ArchC how to break down instructions into meaningful data encoded into fields. Each field has a position and a size in bits. In the case of arc, the sum of all field sizes must be equal to 32 bits, which is the size of instructions in this architecture. The ``%op:6`` symbol represents the 1st group of 6 bits and is called "op", short for "opcode". The ``%rs:5`` and ``%rt:5`` symbols represent the 2nd and 3rd groups, 5 bits each, and are called "rs" and "rt", respectively. The last symbol, ``%imm:16:s``, is the last group of bits encoding a 16-bit signed number.
 
-* Binding the **lw** instruction with **Type_I**
+* Binding the **lw** instruction to **Type_I**
 ```bash
 ac_instr<Type_I> lw;
 ```
 
-* Setting information to simulator to decode the instruction
+* Teaching the simulator how to decode the instruction
 ```bash
 lw.set_asm("lw %reg, %imm (%reg)", rt, imm, rs);
 lw.set_decoder(op=0x23);
 ```
 
-Setting the ``set_decoder`` information is an important step because it will guide the simulator to decode the instruction. The ``set_asm`` doesn't have importance to the simulator, but it has to the **ArchC Assembler** tool. So, if your interest is to generate only the simulator, the ``set_asm`` may be ignored. However, the asm information is a good documentation to understand the instruction.
+Setting the ``set_decoder`` information is an important step because it will guide the simulator on how to decode this instruction. The ``set_asm`` statement doesn't have importance to the simulator, it is only meaningful to the **ArchC Assembler Generation** tool. However, it is useful to have ``set_asm`` statements also as a way to document your model, making it clear the assembly syntax for the instruction you are modelling as well as how each operand correspond to each field. But if you are only interested in generating the simulator, there is no problem in skipping ``set_asm`` statements. 
 
-The groups defined in the ``Type_I`` appears here: ``op, rs, rt, imm``. The ``%reg`` and the ``%imm`` symbols are used by the ArchC Assembler tool and we'll ignore them for now.  The call to ``lw.set_decoder`` method states that a bit stream coming from memory actually is a ``lw`` instruction if, and only if, the first 6 bits (``op``) contain the value ``0x23``. Other groups may appear in the "set_decoder." 
+The groups of bits (fields) defined in ``Type_I`` appear here: ``op, rs, rt, imm``. The ``%reg`` and the ``%imm`` symbols are used by the ArchC Assembler tool and we'll ignore them for now.  The ``lw.set_decoder`` statement binds fields to required valued in order for this instruction to be correctly identifies. Thus, a bit stream coming from memory actually is a ``lw`` instruction if, and only if, the first 6 bits (``op``) contain the value ``0x23``. Please notice other fields may appear in ``set_decoder`` as well, as long as you separate each pair name-equals-value by commas. 
 
-But what happens when the simulators take an instruction that its first 6 bits starts with ``0x23``? It will execute the instruction behavior, implemented in c++ in the file ``arch1_isa.cpp``.
+But what else happens when the simulator decodes an instruction whose first 6 bits starts with ``0x23``? It will execute a code snippet called the instruction behavior, implemented in ``arc1_isa.cpp``.
 
-#### Coding the arc1_isa.cpp
+#### Coding arc1_isa.cpp
 
-A simple ``arc1_isa.cpp`` is shown below:
+A trivial ``arc1_isa.cpp`` is shown below:
 
 ```c++
 #include  "arc1_isa.H"
@@ -83,24 +83,24 @@ void ac_behavior( lw )
 }
 ```
 
-The ``ac_behavior( instruction )`` is a generic behavior for all instruction. The ``begin`` and ``end`` behavior is executed in the begin and the end of the simulation, respectively. The ``Type_I`` is a generic behavior for all Type_I instructions. And the ``ac_behavior( lw )`` is the specific behavior of load instruction. 
+The ``ac_behavior( instruction )`` is a generic code snippet executed for all instructions. It's a good place to put code to increment PC, for example. The ``begin`` and ``end`` behaviors are executed right at the start and the end of the simulation, respectively. The ``Type_I`` is a class behavior ran whenever an Type_I instruction is executed. Finally, the ``ac_behavior( lw )`` is the specific behavior that will only run when a load instruction needs to be executed. 
 
-The ``ac_behavior`` is a Macro and the symbol between the parentheses will be replaced by the correct arguments. 
-These arguments were declared by us in the ``arc1_isa.ac``: the bits groups from the type. So, the ``lw`` and ``Type_I`` arguments are ``op, rs, rt, imm``. The ``begin`` and ``end`` arguments is always void. The ``instruction`` arguments are the common bits groups from all types. 
+The ``ac_behavior`` is a C++ macro that expands to a function member definition with all the necessary arguments declared. 
+The exact argument names were previously declared by us in this tutorial in the ``arc1_isa.ac`` file: the bits groups or fields from the type. So, ``lw`` (or any ``Type_I`` instruction) arguments are ``op, rs, rt`` and ``imm``. There are no arguments to the ``begin`` and ``end`` behaviors. The arguments to the ``instruction`` behavior are whichever fields that happen to be shared by all types. 
 
-The ``lw`` behavior uses the ``rs`` group to access a position in the ``RB`` variable (declared in the ``arc1.ac``), sums the result with the ``imm`` group, and reads a memory position from ``DM``. The result is saved in the variable ``RB`` at ``rt`` position. 
+The ``lw`` behavior uses the ``rs`` field to access a position in the ``RB`` array (declared in the ``arc1.ac``), adds the result to the ``imm`` field and reads a memory position from ``DM``. The result is saved in the array ``RB`` at index ``rt``. 
 
 #### Generating the simulator
 
-With these 3 files, the ``acsim`` can generate a simulator. We didn't write in this model an ABI for syscall emulation, e.g. how to set or get syscall value or how to load an executable in the stack. So, we must use the option ``-noabi`` to indicate to the simulator that an ABI for the syscall emulation was not provided. 
+With these 3 files, the ``acsim`` can generate a simulator. We didn't write in this model an ABI for syscall emulation, e.g. how to set or get syscall values or how to prepare the stack prior to giving control to the executable. So, we must use the option ``-noabi`` to indicate to the simulator that an ABI for syscall emulation was not provided. 
 
 ```bash
 acsim arc1.ac -noabi
 ```
 
-## Common Questions
+## Common Pitfalls and Misconceptions
 
-We say that the ``arc1`` is based on mips. So, we generated a load instruction and we compiled using a MIPS cross-compiler. Using the ``objdump`` tool, we can see this:
+We say that the ``arc1`` is based on mips. So, we generated a load instruction and we compiled using a MIPS cross-compiler. Using the ``objdump`` tool, we can see the following:
 
 ```bash
 8c440000        lw      a0,0(v0)
