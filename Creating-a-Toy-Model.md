@@ -83,12 +83,12 @@ void ac_behavior( lw )
 }
 ```
 
-The ``ac_behavior( instruction )`` is a generic code snippet executed for all instructions. It's a good place to put code to increment PC, for example. The ``begin`` and ``end`` behaviors are executed right at the start and the end of the simulation, respectively. The ``Type_I`` is a class behavior ran whenever an Type_I instruction is executed. Finally, the ``ac_behavior( lw )`` is the specific behavior that will only run when a load instruction needs to be executed. 
+The ``ac_behavior( instruction )`` is a generic code snippet executed for all instructions. It's a good place to put code to increment PC, for example. The ``begin`` and ``end`` behaviors are executed right at the start and the end of the simulation, respectively. The ``Type_I`` is a class behavior ran whenever a Type_I instruction is executed. Finally, the ``ac_behavior( lw )`` is the specific behavior that will only run when a load instruction needs to be executed. 
 
 The ``ac_behavior`` is a C++ macro that expands to a function member definition with all the necessary arguments declared. 
-The exact argument names were previously declared by us in this tutorial in the ``arc1_isa.ac`` file: the bits groups or fields from the type. So, ``lw`` (or any ``Type_I`` instruction) arguments are ``op, rs, rt`` and ``imm``. There are no arguments to the ``begin`` and ``end`` behaviors. The arguments to the ``instruction`` behavior are whichever fields that happen to be shared by all types. 
+The exact argument names were previously declared by us in this tutorial in the ``arc1_isa.ac`` file: the fields from the type. So, ``lw`` (or any ``Type_I`` instruction) arguments are ``op, rs, rt`` and ``imm``. There are no arguments to the ``begin`` and ``end`` behaviors. The arguments to the ``instruction`` behavior are whichever fields happen to be shared by all types. 
 
-The ``lw`` behavior uses the ``rs`` field to access a position in the ``RB`` array (declared in the ``arc1.ac``), adds the result to the ``imm`` field and reads a memory position from ``DM``. The result is saved in the array ``RB`` at index ``rt``. 
+The ``lw`` behavior uses the ``rs`` field to access a position in the ``RB`` array (declared in ``arc1.ac``), adds the result to the ``imm`` field and reads a memory position from ``DM``. The result is saved in the array ``RB`` at index ``rt``. 
 
 #### Generating the simulator
 
