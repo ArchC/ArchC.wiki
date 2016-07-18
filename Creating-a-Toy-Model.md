@@ -92,7 +92,7 @@ The ``lw`` behavior uses the ``rs`` field to access a position in the ``RB`` arr
 
 #### Generating the simulator
 
-With these 3 files, the ``acsim`` can generate a simulator. We didn't write in this model an ABI for syscall emulation, e.g. how to set or get syscall values or how to prepare the stack prior to giving control to the executable. So, we must use the option ``-noabi`` to indicate to the simulator that an ABI for syscall emulation was not provided. 
+After creating these 3 basic model files, ``acsim`` is ready to generate a simulator. We didn't specify an ABI for syscall emulation in this model, which is a file showing how to set or get syscall values or how to prepare the stack prior to giving control to the executable. So, we must use the option ``-noabi`` to indicate to the simulator that an ABI for syscall emulation was not provided. 
 
 ```bash
 acsim arc1.ac -noabi
@@ -100,15 +100,15 @@ acsim arc1.ac -noabi
 
 ## Common Pitfalls and Misconceptions
 
-We say that the ``arc1`` is based on mips. So, we generated a load instruction and we compiled using a MIPS cross-compiler. Using the ``objdump`` tool, we can see the following:
+Since our toy model ``arc1`` is based on MIPS, we can generate a load instruction by using a MIPS cross-compiler. If we do that and use the ``objdump`` tool to disassemble its bits in order to check whether our model is correct, we can see the following:
 
 ```bash
 8c440000        lw      a0,0(v0)
 ```
 
-But, we said that the ``lw`` instruction must have the value 0x23 in the first positions (``op=0x23``) and here we have 0x8c. Why? Remember that ``op`` is a group of 6 bits. So, the first 6 bits must be 0x23:
+Now remember how the models says the ``lw`` instruction must have the value 0x23 in the first bits (``op=0x23``)? And here we have 0x8c. Why? Notice that ``op`` is a group of 6 bits. So, the first 6 bits must be 0x23:
 ```
 0x23 = 100011
 0x8c = 10001100
 ```
-
+Therefore, it's important to pay attention to each field position and size before reading an instruction complete encoding. It's an easy mistake to assume the hexadecimal used when binding a value to a field in ArchC will be exactly what you see in the encoding of a disassembled binary.
