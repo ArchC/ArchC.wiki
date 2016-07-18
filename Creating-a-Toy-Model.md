@@ -3,7 +3,7 @@ The first instruction we'll create is called ``lw``, which loads a value from me
 
 ## Generating the simulator
 
-#### Coding the arc1.ac
+#### Coding arc1.ac
 
 A simple ``arc1.ac`` is shown below:
 
