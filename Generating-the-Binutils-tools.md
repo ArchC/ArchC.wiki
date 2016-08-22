@@ -34,8 +34,8 @@ The ``acbingen.sh`` tool will modify the original source code informed in ``--wi
 cd $MIPS_MODEL_DIR
 mkdir build-binutils
 cd build-binutils
-CFLAGS="-w -g -O2" $BINUTILS_SRC_DIR/configure --target=acmips-elf   \
-                                             --prefix=$MIPS_MODEL_DIR/binutils
+$BINUTILS_SRC_DIR/configure --target=acmips-elf   \
+                            --prefix=$MIPS_MODEL_DIR/binutils
 make 
 make install
 ```
