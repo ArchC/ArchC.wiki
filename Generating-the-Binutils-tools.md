@@ -25,7 +25,7 @@ cd $MIPS_MODEL_DIR
 acbingen.sh -a mips_1 -f mips.ac 
 ```
 
-The ``acbingen.sh`` tool will modify the original code informed in ``--with-binutils``. Be warned. 
+The ``acbingen.sh`` tool will modify the original source code informed in ``--with-binutils``. Be warned. 
 
 
 * Build and Install the Binutils patched:
