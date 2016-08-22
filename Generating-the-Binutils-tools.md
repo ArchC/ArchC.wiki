@@ -3,7 +3,7 @@ Before starting, look the [Getting Started](https://github.com/ArchC/ArchC/wiki/
 * Download the Binutils 2.24 source code and uncompress it. 
 
 ```bash
-http://ftp.gnu.org/gnu/binutils/
+https://ftp.gnu.org/gnu/binutils/binutils-2.24.tar.bz2
 ```
 
 * Build and Install the ArchC setting the Binutils source code path:
