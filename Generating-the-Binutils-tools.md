@@ -18,11 +18,11 @@ make install
 . env.sh
 ```
 
-* Patch the Binutils source code using the ArchC MIPS model. To avoid the conflicts with the real MIPS name inside Binutils, we changed it to ``mips_1`` with the flag ``-a``.
+* Patch the Binutils source code using the ArchC MIPS model. To avoid the conflicts with the real MIPS name inside Binutils, we changed it to ``acmips`` with the flag ``-a``.
 
 ```bash
 cd $MIPS_MODEL_DIR
-acbingen.sh -a mips_1 -f mips.ac 
+acbingen.sh -a acmips -f mips.ac 
 ```
 
 The ``acbingen.sh`` tool will modify the original source code informed in ``--with-binutils``. Be warned. 
@@ -34,7 +34,7 @@ The ``acbingen.sh`` tool will modify the original source code informed in ``--wi
 cd $MIPS_MODEL_DIR
 mkdir build-binutils
 cd build-binutils
-CFLAGS="-w -g -O2" $BINUTILS_SRC_DIR/configure --target=mips_1-elf   \
+CFLAGS="-w -g -O2" $BINUTILS_SRC_DIR/configure --target=acmips-elf   \
                                              --prefix=$MIPS_MODEL_DIR/binutils
 make 
 make install
