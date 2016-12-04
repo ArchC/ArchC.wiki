@@ -30,8 +30,6 @@ understand why there is no test for the change (it's behaviour
 preserving!) and for reviewers to look for cases where the behaviour did 
 change.
 
-``[NFC]``, ``[NFCI]``
-
 #### May I fork the repository and commit my changes in the master branch?
 
 Yes, you can but it's not recommended. The GitHub Pull Request (PR) works binding two branches and all modification in the origin branch will change the PR in the official repository. So, **if you chose the master branch in your fork to apply the changes, you shouldn't modify this branch until the PR end**. 
