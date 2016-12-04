@@ -8,7 +8,7 @@
 
 #### Coding style
 
-ArchC is adopting the [LLVM coding style](http://llvm.org/docs/CodingStandards.html) in the whole project. So, new contributions must be formatted correctly. We recommend the ClangFormat tool (standalone or editor plugins) to easy your work. If you patch a legacy non-standard code, you must fix this code.
+ArchC is adopting the [LLVM coding style](http://llvm.org/docs/CodingStandards.html) in the whole project. So, new contributions must be formatted correctly. We recommend the ClangFormat tool (standalone or editor plugins) to easy your work. If you patch a legacy non-standard code, you must fix it.
 
 * ClangFormat for vim: https://github.com/rhysd/vim-clang-format
 * ClangFormat for atom: https://atom.io/packages/clang-format
