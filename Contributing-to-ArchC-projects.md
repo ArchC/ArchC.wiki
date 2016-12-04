@@ -12,13 +12,5 @@ Yes, you can but it's not recommended. The GitHub Pull Request (PR) works bindin
 
 #### How ArchC commiter will apply the Pull Request?
 
-The ArchC commiter doesn't use the GitHub's automatic Merge button to apply the PR. Instead, he/she will rebase the PR onto the current master branch, then push the changes directly to the master branch (via command line). The commands for commiter to integrate a PR will then be as following:
-```bash
-git checkout -b <new-branch>
-git pull https://github.com/<user>/<project>.git <branch>
-git chechout master
-git rebase <new-branch>
-git branch -d <new-branch>
-git push 
-```
+The ArchC commiter doesn't use the GitHub's automatic Merge button to apply the PR. Instead, he/she will rebase the PR onto the current master branch, then push the changes directly to the master branch (via command line). To help the reviews, we use the [Reviewable Tool](https://reviewable.io/). 
 
