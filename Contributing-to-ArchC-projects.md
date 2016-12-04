@@ -10,6 +10,14 @@
 
 Yes, you can but it's not recommended. The GitHub Pull Request (PR) works binding two branches and all modification in the origin branch will change the PR in the official repository. So, **if you chose the master branch in your fork to apply the changes, you shouldn't modify this branch until the PR end**. 
 
+#### How write good commit messages?
+
+Good commit messages serve at least to speed up the reviewing process and to help the future maintainers of ArchC (it could be you!), in the future, to find out why a particular change was made to the code or why a specific feature was added. 
+
+So, you should read this: https://git-scm.com/book/ch5-2.html
+
+##### ArchC specific tags:
+
 #### How ArchC commiter will apply the Pull Request?
 
 The ArchC commiter doesn't use the GitHub's automatic Merge button to apply the PR. Instead, he/she will rebase the PR onto the current master branch, then push the changes directly to the master branch (via command line). To help the reviews, we use the [Reviewable Tool](https://reviewable.io/). 
