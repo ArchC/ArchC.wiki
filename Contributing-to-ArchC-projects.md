@@ -6,6 +6,14 @@
 1. Make a pull request from the selected branch in your fork to the Master branch in the official repository. If you want to create a new branch in the official repository, discuss it with the community before. The pull request subject should be short and descriptive; issues linked to it should be in its request message, not in the commit messages. 
 1. Wait for reviews
 
+#### Coding style
+
+ArchC is adopting the [LLVM coding style](http://llvm.org/docs/CodingStandards.html) in the whole project. So, new contributions must be formatted correctly. We recommend the ClangFormat tool (standalone or editor plugins) to easy your work. If you patch a legacy non-standard code, you must fix this code.
+
+* ClangFormat for vim: https://github.com/rhysd/vim-clang-format
+* ClangFormat for atom: https://atom.io/packages/clang-format
+
+
 #### Writing good commit messages
 
 Good commit messages serve at least to speed up the reviewing process and to help the future maintainers of ArchC (it could be you!), in the future, to find out why a particular change was made to the code or why a specific feature was added. The GitHub [Commit Guidelines](https://git-scm.com/book/ch5-2.html#Commit-Guidelines) should help you. 
