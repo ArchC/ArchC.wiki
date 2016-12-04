@@ -14,7 +14,7 @@ Yes, you can but it's not recommended. The GitHub Pull Request (PR) works bindin
 
 Good commit messages serve at least to speed up the reviewing process and to help the future maintainers of ArchC (it could be you!), in the future, to find out why a particular change was made to the code or why a specific feature was added. 
 
-So, you should read this: https://git-scm.com/book/ch5-2.html
+So, you should read the GitHub [Commit Guidelines](https://git-scm.com/book/ch5-2.html#Commit-Guidelines)
 
 ##### ArchC specific tags:
 
