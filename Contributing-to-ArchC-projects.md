@@ -18,7 +18,7 @@ Good commit messages serve at least to speed up the reviewing process and to hel
 ##### ArchC specific tags:
 
 Some tags can help the ArchC contributors to find errors and track down modifications. 
-You can add these tags in the commit message.
+You can add these tags in the summary line.
 
 * ``[NFC]`` / No Functionality Change. This patch does not change anything 
 visible to a user, for instance a comment-only change. You should skip 
