@@ -6,11 +6,7 @@
 1. Make a pull request from the selected branch in your fork to the Master branch in the official repository. If you want to create a new branch in the official repository, discuss it with the community before. The pull request subject should be short and descriptive; issues linked to it should be in its request message, not in the commit messages. 
 1. Wait for reviews
 
-#### May I fork the repository and commit my changes in the master branch?
-
-Yes, you can but it's not recommended. The GitHub Pull Request (PR) works binding two branches and all modification in the origin branch will change the PR in the official repository. So, **if you chose the master branch in your fork to apply the changes, you shouldn't modify this branch until the PR end**. 
-
-#### How write good commit messages?
+#### Writing good commit messages
 
 Good commit messages serve at least to speed up the reviewing process and to help the future maintainers of ArchC (it could be you!), in the future, to find out why a particular change was made to the code or why a specific feature was added. The GitHub [Commit Guidelines](https://git-scm.com/book/ch5-2.html#Commit-Guidelines) should help you. 
 
@@ -35,6 +31,10 @@ preserving!) and for reviewers to look for cases where the behaviour did
 change.
 
 ``[NFC]``, ``[NFCI]``
+
+#### May I fork the repository and commit my changes in the master branch?
+
+Yes, you can but it's not recommended. The GitHub Pull Request (PR) works binding two branches and all modification in the origin branch will change the PR in the official repository. So, **if you chose the master branch in your fork to apply the changes, you shouldn't modify this branch until the PR end**. 
 
 #### How ArchC commiter will apply the Pull Request?
 
