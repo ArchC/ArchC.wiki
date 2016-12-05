@@ -21,7 +21,7 @@ make
 gdb-multiarch --args $SHA_DIR/sha
 ```
 
-In this case, the ``gdb-multiarch`` can be used because the simulator uses the Instruction Set MIPS, that is known by the GDB. In the case of novel models, with unknown Instruction Set, you must generate the debugger using the ArchC tool called ``acbingen.sh``. Remember to set the flag ``--with-gdb=$GDB_SRC_DIR`` in ArchC configure in this case.
+In this case, the ``gdb-multiarch`` can be used because the simulator uses the MIPS Instruction Set, that is known by the GDB. In the case of novel models, with unknown Instruction Set, you must generate the debugger using the ArchC tool called ``acbingen.sh``. Remember to set the flag ``--with-gdb=$GDB_SRC_DIR`` in ArchC configure in this case.
 
 * Connecting the GDB with ArchC:
 
